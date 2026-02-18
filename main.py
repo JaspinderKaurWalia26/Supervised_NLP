@@ -100,17 +100,23 @@ for i, category in enumerate(categories):
     for idx in top_indices:
         print(feature_names[idx])
         
-# Confusion Matrix
 cm = confusion_matrix(y_test, y_pred)
-print("\nConfusion Matrix:")
-print(cm)
-# visualization
-plt.figure(figsize=(6,5))
+plt.figure(figsize=(7,6))
 plt.imshow(cm)
 plt.title("Confusion Matrix")
-plt.xlabel("Predicted Label")
-plt.ylabel("Actual Label")
+plt.xlabel("Predicted Category")
+plt.ylabel("Actual Category")
 plt.colorbar()
+
+# category labels
+plt.xticks(range(len(model.classes_)), model.classes_, rotation=45)
+plt.yticks(range(len(model.classes_)), model.classes_)
+
+# numbers inside boxes
+for i in range(len(cm)):
+    for j in range(len(cm)):
+        plt.text(j, i, cm[i][j], ha="center", va="center")
+
+plt.tight_layout()
 plt.savefig("confusion_matrix.png")
 plt.show()
-
